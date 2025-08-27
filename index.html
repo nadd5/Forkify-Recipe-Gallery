@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forkify Recipe Gallery</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-utensils"></i> Forkify
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home" onclick="loadDefaultRecipes(); window.scrollTo(0,0); return false;">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#recipes">Recipes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                
+                <button id="darkModeToggle" class="dark-mode-toggle ms-3" type="button" title="Toggle dark mode">
+                    <i class="fas fa-sun toggle-icon sun-icon"></i>
+                    <i class="fas fa-moon toggle-icon moon-icon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>🍳 Find Your Next Favorite Recipe</h1>
+            <p class="hero-subtitle">Thousands of recipes at your fingertips</p>
+            
+            <div class="search-container">
+                <div class="search-wrapper">
+                    <input type="text" 
+                           class="search-input" 
+                           id="searchInput" 
+                           placeholder="Search for recipes... (pizza, pasta, chicken)">
+                    <button title="search" class="search-btn" onclick="searchRecipes()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container mt-5">
+        <div id="noResults" class="no-results" style="display: none;">
+            <i class="fas fa-search fa-4x mb-3" style="color: #ccc;"></i>
+            <h4>No recipes found</h4>
+            <p>Try searching for something like "chicken", "pasta", or "cake"</p>
+        </div>
+
+        <div id="errorMessage" class="alert alert-danger" style="display: none;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <strong>Oops!</strong> Something went wrong. Please try again.
+        </div>
+
+        <div id="recipesContainer" class="row g-4">
+        </div>
+    </div>
+
+    <div id="loading" class="loading-container" style="display: none;">
+        <span class="loader"></span>
+    </div>
+
+    <!-- Simple Footer -->
+    <footer class="text-center py-4 mt-5 bg-light" style="border-top: 1px solid #eee;">
+        <span>&copy; 2024 Forkify Recipe Gallery. All rights reserved.</span>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js">
+
+    </script>
+</body>
+</html>
